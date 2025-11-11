@@ -4,7 +4,7 @@
 
 STEP 1: Navigate to project folder
 ───────────────────────────────────────────────────────────
-cd "C:\Users\Mtika\Downloads\Employee Compliance System\compliance-demo"
+Where ever that is once downloaded
 
 
 STEP 2: Initialize Git & Commit
