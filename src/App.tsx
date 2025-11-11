@@ -7,6 +7,7 @@ import RoleSwitcher from '@/components/layout/RoleSwitcher';
 import EmployeeDashboard from '@/components/dashboards/EmployeeDashboard';
 import ManagerDashboard from '@/components/dashboards/ManagerDashboard';
 import HoCDashboard from '@/components/dashboards/HoCDashboard';
+import SettingsPage from '@/components/dashboards/SettingsPage';
 import EmployeeProfile from '@/components/dashboards/EmployeeProfile';
 
 function AppContent() {
@@ -27,6 +28,8 @@ function AppContent() {
         return <ManagerDashboard />;
       case 'hoc-dashboard':
         return <HoCDashboard />;
+      case 'hoc-settings':
+        return <SettingsPage />;
       case 'employee-profile':
         return <EmployeeProfile />;
       default:

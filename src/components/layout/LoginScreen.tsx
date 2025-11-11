@@ -52,10 +52,10 @@ export default function LoginScreen() {
       <div className="w-full max-w-5xl">
         {/* Header */}
         <div className="text-center mb-8">
-          <h1 className="text-5xl font-bold text-white mb-3 drop-shadow-lg">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-3 drop-shadow-lg break-words px-2">
             ComplianceCorner
           </h1>
-          <p className="text-xl text-white font-semibold drop-shadow">Interactive Demo - Select a Role to Continue</p>
+          <p className="text-base sm:text-lg md:text-xl text-white font-semibold drop-shadow px-2">Interactive Demo - Select a Role to Continue</p>
           <div className="mt-6 inline-block bg-white/20 backdrop-blur-sm border border-white/30 rounded-lg px-6 py-3">
             <p className="text-sm text-white font-medium">
               💡 This is a demo. Click any role to explore the system from that perspective.

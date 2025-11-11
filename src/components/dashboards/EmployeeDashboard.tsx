@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useNavigation } from '@/contexts/NavigationContext';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
 import { StatusIndicator } from '@/components/ui/StatusIndicator';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
+import { DeclarationForm, type DeclarationFormData } from '@/components/ui/DeclarationForm';
 import type { ComplianceStatus } from '@/types';
 import {
   CURRENT_USER,
@@ -16,6 +17,14 @@ import { FileText, AlertTriangle, GraduationCap, Shield } from 'lucide-react';
 
 export default function EmployeeDashboard() {
   const { navigateTo } = useNavigation();
+  const [showDeclarationForm, setShowDeclarationForm] = useState(false);
+
+  const handleDeclarationSubmit = (data: DeclarationFormData) => {
+    console.log('Declaration submitted:', data);
+    alert(
+      `Declaration Submitted Successfully!\n\nTitle: ${data.title}\nDate: ${data.date}\nFiles: ${data.files.length}\n\nYour declaration has been submitted and will be reviewed by the compliance team.`
+    );
+  };
 
   const declarations = getDeclarationsByEmployee(CURRENT_USER.id);
   const breaches = getBreachesByEmployee(CURRENT_USER.id);
@@ -117,17 +126,19 @@ export default function EmployeeDashboard() {
         {stats.map((stat) => (
           <Card
             key={stat.id}
-            className="hover:shadow-lg transition-shadow cursor-pointer"
+            className="bg-gradient-to-br from-absa-red via-absa-red-bright to-absa-orange border-2 border-white/30 hover:shadow-2xl hover:scale-105 transition-all duration-200 cursor-pointer"
             onClick={stat.onClick}
           >
             <CardContent className="p-6">
               <div className="flex items-center justify-between mb-4">
-                <div className="p-3 bg-gray-100 rounded-lg">{stat.icon}</div>
+                <div className="p-3 bg-white/20 rounded-lg backdrop-blur-sm">
+                  {React.cloneElement(stat.icon, { className: 'w-6 h-6 text-white' })}
+                </div>
                 <StatusIndicator status={stat.status} size="md" />
               </div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-1">{stat.title}</h3>
-              <p className="text-sm text-gray-600">{stat.message}</p>
-              <Button variant="ghost" className="mt-4 w-full text-sm">
+              <h3 className="text-lg font-bold text-white mb-1 drop-shadow">{stat.title}</h3>
+              <p className="text-sm text-white/90 font-semibold">{stat.message}</p>
+              <Button variant="secondary" className="mt-4 w-full text-sm bg-white text-absa-red hover:bg-gray-100 font-bold">
                 View Details →
               </Button>
             </CardContent>
@@ -144,7 +155,7 @@ export default function EmployeeDashboard() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <Button
               variant="secondary"
-              onClick={() => navigateTo('employee-profile', { employeeId: CURRENT_USER.id, tab: 'declarations' })}
+              onClick={() => setShowDeclarationForm(true)}
             >
               📄 Submit Declaration
             </Button>
@@ -163,6 +174,14 @@ export default function EmployeeDashboard() {
           </div>
         </CardContent>
       </Card>
+
+      {/* Declaration Form Modal */}
+      {showDeclarationForm && (
+        <DeclarationForm
+          onClose={() => setShowDeclarationForm(false)}
+          onSubmit={handleDeclarationSubmit}
+        />
+      )}
     </div>
   );
 }

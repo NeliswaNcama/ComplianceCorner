@@ -96,6 +96,7 @@ export type RouteKey =
   | 'employee-dashboard'
   | 'manager-dashboard'
   | 'hoc-dashboard'
+  | 'hoc-settings'
   | 'employee-profile';
 
 export interface RouteParams {

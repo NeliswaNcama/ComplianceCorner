@@ -5,7 +5,7 @@ import { StatusIndicator } from '@/components/ui/StatusIndicator';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { MOCK_EMPLOYEES, MOCK_BREACHES, MOCK_TRAINING } from '@/data/mockData';
-import { Search, Download, Eye, AlertCircle } from 'lucide-react';
+import { Search, Download, Eye, AlertCircle, Settings } from 'lucide-react';
 
 export default function HoCDashboard() {
   const { navigateTo } = useNavigation();
@@ -43,15 +43,21 @@ export default function HoCDashboard() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       {/* Header */}
-      <div className="mb-8 flex items-center justify-between">
+      <div className="mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold text-gray-900">Organization Compliance Overview</h1>
           <p className="mt-2 text-gray-600">Monitoring {totalEmployees} employees</p>
         </div>
-        <Button onClick={handleExport} variant="primary">
-          <Download className="w-4 h-4 mr-2" />
-          Export Report
-        </Button>
+        <div className="flex gap-3">
+          <Button onClick={() => navigateTo('hoc-settings')} variant="secondary">
+            <Settings className="w-4 h-4 mr-2" />
+            Settings
+          </Button>
+          <Button onClick={handleExport} variant="primary">
+            <Download className="w-4 h-4 mr-2" />
+            Export Report
+          </Button>
+        </div>
       </div>
 
       {/* Organization Stats */}
@@ -138,13 +144,13 @@ export default function HoCDashboard() {
         <CardContent>
           <div className="overflow-x-auto">
             <table className="w-full">
-              <thead>
-                <tr className="border-b border-gray-200">
-                  <th className="text-left py-3 px-4 font-semibold text-gray-700">Name</th>
-                  <th className="text-left py-3 px-4 font-semibold text-gray-700">Department</th>
-                  <th className="text-left py-3 px-4 font-semibold text-gray-700">Role Status</th>
-                  <th className="text-left py-3 px-4 font-semibold text-gray-700">Last Update</th>
-                  <th className="text-right py-3 px-4 font-semibold text-gray-700">Action</th>
+              <thead className="bg-gradient-to-r from-absa-red via-absa-red-bright to-absa-red">
+                <tr>
+                  <th className="text-left py-4 px-4 font-bold text-white">Name</th>
+                  <th className="text-left py-4 px-4 font-bold text-white">Department</th>
+                  <th className="text-left py-4 px-4 font-bold text-white">Role Status</th>
+                  <th className="text-left py-4 px-4 font-bold text-white">Last Update</th>
+                  <th className="text-right py-4 px-4 font-bold text-white">Action</th>
                 </tr>
               </thead>
               <tbody>

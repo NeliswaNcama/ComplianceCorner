@@ -4,12 +4,15 @@ import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
 import { StatusIndicator } from '@/components/ui/StatusIndicator';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
+import { SendReminderModal, type ReminderData } from '@/components/ui/SendReminderModal';
 import { CURRENT_MANAGER, getTeamMembers } from '@/data/mockData';
-import { Search, Download, Eye } from 'lucide-react';
+import { Search, Download, Eye, Bell } from 'lucide-react';
+import type { Employee } from '@/types';
 
 export default function ManagerDashboard() {
   const { navigateTo } = useNavigation();
   const [searchTerm, setSearchTerm] = useState('');
+  const [reminderEmployee, setReminderEmployee] = useState<Employee | null>(null);
 
   const teamMembers = getTeamMembers(CURRENT_MANAGER.id);
 
@@ -23,6 +26,13 @@ export default function ManagerDashboard() {
 
   const handleExport = () => {
     alert('Exporting team report to PDF...\n\nIn production, this would download a comprehensive compliance report for all team members.');
+  };
+
+  const handleSendReminder = (data: ReminderData) => {
+    console.log('Reminder sent:', data);
+    alert(
+      `Reminder Sent Successfully!\n\nTo: ${data.employeeName}\nType: ${data.reminderType}\n\nThe employee will receive an email notification shortly.`
+    );
   };
 
   return (
@@ -106,13 +116,13 @@ export default function ManagerDashboard() {
         <CardContent>
           <div className="overflow-x-auto">
             <table className="w-full">
-              <thead>
-                <tr className="border-b border-gray-200">
-                  <th className="text-left py-3 px-4 font-semibold text-gray-700">Status</th>
-                  <th className="text-left py-3 px-4 font-semibold text-gray-700">Name</th>
-                  <th className="text-left py-3 px-4 font-semibold text-gray-700">Department</th>
-                  <th className="text-left py-3 px-4 font-semibold text-gray-700">Last Updated</th>
-                  <th className="text-right py-3 px-4 font-semibold text-gray-700">Action</th>
+              <thead className="bg-gradient-to-r from-absa-red via-absa-red-bright to-absa-red">
+                <tr>
+                  <th className="text-left py-4 px-4 font-bold text-white">Status</th>
+                  <th className="text-left py-4 px-4 font-bold text-white">Name</th>
+                  <th className="text-left py-4 px-4 font-bold text-white">Department</th>
+                  <th className="text-left py-4 px-4 font-bold text-white">Last Updated</th>
+                  <th className="text-right py-4 px-4 font-bold text-white">Action</th>
                 </tr>
               </thead>
               <tbody>
@@ -140,14 +150,30 @@ export default function ManagerDashboard() {
                     <td className="py-3 px-4 text-gray-700">{member.department}</td>
                     <td className="py-3 px-4 text-gray-700">{member.lastUpdated}</td>
                     <td className="py-3 px-4 text-right">
-                      <Button
-                        size="sm"
-                        variant="ghost"
-                        onClick={() => navigateTo('employee-profile', { employeeId: member.id })}
-                      >
-                        <Eye className="w-4 h-4 mr-1" />
-                        View
-                      </Button>
+                      <div className="flex gap-2 justify-end">
+                        {member.status !== 'compliant' && (
+                          <Button
+                            size="sm"
+                            variant="secondary"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setReminderEmployee(member);
+                            }}
+                            className="bg-orange-100 text-orange-700 hover:bg-orange-200"
+                          >
+                            <Bell className="w-4 h-4 mr-1" />
+                            Remind
+                          </Button>
+                        )}
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          onClick={() => navigateTo('employee-profile', { employeeId: member.id })}
+                        >
+                          <Eye className="w-4 h-4 mr-1" />
+                          View
+                        </Button>
+                      </div>
                     </td>
                   </tr>
                 ))}
@@ -162,6 +188,15 @@ export default function ManagerDashboard() {
           )}
         </CardContent>
       </Card>
+
+      {/* Send Reminder Modal */}
+      {reminderEmployee && (
+        <SendReminderModal
+          employee={reminderEmployee}
+          onClose={() => setReminderEmployee(null)}
+          onSend={handleSendReminder}
+        />
+      )}
     </div>
   );
 }
