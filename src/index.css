@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Absa Brand Colors */
+  --absa-red: #A6192E;
+  --absa-red-bright: #DD0031;
+  --absa-orange: #FF6B35;
+  --absa-gold: #FFB81C;
+
+  /* Status Colors */
+  --status-success: #00A651;
+  --status-warning: #FFB81C;
+  --status-error: #DD0031;
+
+  /* Neutrals */
+  --bg-primary: #F5F5F5;
+  --bg-surface: #FFFFFF;
+  --border-default: #E0E0E0;
+  --text-primary: #2B2B2B;
+  --text-secondary: #6B6B6B;
+  --text-muted: #9E9E9E;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+/* Role Switcher Button */
+.role-switcher {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: var(--absa-red-bright);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  z-index: 1000;
+  border: none;
+}
+
+.role-switcher:hover {
+  background-color: var(--absa-red);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-out;
+}

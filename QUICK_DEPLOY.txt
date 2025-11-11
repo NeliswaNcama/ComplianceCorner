@@ -1,0 +1,55 @@
+═══════════════════════════════════════════════════════════
+  ComplianceCorner - Quick Deployment Commands
+═══════════════════════════════════════════════════════════
+
+STEP 1: Navigate to project folder
+───────────────────────────────────────────────────────────
+cd "C:\Users\Mtika\Downloads\Employee Compliance System\compliance-demo"
+
+
+STEP 2: Initialize Git & Commit
+───────────────────────────────────────────────────────────
+git init
+git add .
+git commit -m "Initial commit - ComplianceCorner demo"
+
+
+STEP 3: Create GitHub Repository
+───────────────────────────────────────────────────────────
+1. Go to: https://github.com/NeliswaNcama
+2. Click GREEN "New" button
+3. Repository name: compliancecorner-demo
+4. Make it PUBLIC
+5. Do NOT check "Add README"
+6. Click "Create repository"
+
+
+STEP 4: Push to GitHub
+───────────────────────────────────────────────────────────
+Copy these commands from YOUR GitHub page and run them:
+
+git remote add origin https://github.com/NeliswaNcama/compliancecorner-demo.git
+git branch -M main
+git push -u origin main
+
+
+STEP 5: Deploy on Vercel
+───────────────────────────────────────────────────────────
+1. Go to: https://vercel.com
+2. Click "Sign Up" or "Log In"
+3. Choose "Continue with GitHub"
+4. Click "Add New..." → "Project"
+5. Find "compliancecorner-demo" → Click "Import"
+6. Click "Deploy" (don't change anything!)
+7. Wait ~2 minutes
+8. DONE! Copy your live URL
+
+
+═══════════════════════════════════════════════════════════
+  Your Live URL will be:
+  https://compliancecorner-demo.vercel.app
+═══════════════════════════════════════════════════════════
+
+Total Time: ~7 minutes
+
+Questions? Read DEPLOYMENT_GUIDE.md for details!
